@@ -773,6 +773,9 @@ namespace FileExplorer
             bool hasSelection = selected.Count > 0;
 
             contextOpenToolStripMenuItem.Enabled = hasSelection;
+            contextRunWithArgumentsToolStripMenuItem.Enabled = selected.Count == 1
+                && File.Exists(selected[0])
+                && string.Equals(Path.GetExtension(selected[0]), ".exe", StringComparison.OrdinalIgnoreCase);
             contextZipToolStripMenuItem.Enabled = hasSelection;
             contextCopyPathToolStripMenuItem.Enabled = hasSelection;
             contextDeleteToolStripMenuItem.Enabled = hasSelection;
@@ -937,6 +940,51 @@ namespace FileExplorer
         private void ContextOpenToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ListViewFiles_DoubleClick(sender, e);
+        }
+
+        private void ContextRunWithArgumentsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            List<string> selected = GetSelectedPaths();
+
+            if (selected.Count != 1 || !File.Exists(selected[0]))
+            {
+                return;
+            }
+
+            string path = selected[0];
+
+            using (var dialog = new InputDialog(
+                "Run with arguments",
+                "Arguments for " + Path.GetFileName(path) + ":",
+                string.Empty))
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                try
+                {
+                    var start = new ProcessStartInfo
+                    {
+                        FileName = path,
+                        Arguments = dialog.Value,
+                        WorkingDirectory = Path.GetDirectoryName(path) ?? string.Empty,
+                        UseShellExecute = false
+                    };
+
+                    Process.Start(start);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        this,
+                        "Could not start \"" + Path.GetFileName(path) + "\":\r\n\r\n" + ex.Message,
+                        "Run with arguments",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
         }
 
         private void ContextZipToolStripMenuItem_Click(object sender, EventArgs e)

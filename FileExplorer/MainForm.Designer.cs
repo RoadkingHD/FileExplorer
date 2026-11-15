@@ -71,6 +71,7 @@ namespace FileExplorer
             this.previewPanel1 = new FileExplorer.Controls.PreviewPanel();
             this.contextMenuStripFiles = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.contextOpenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.contextRunWithArgumentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator8 = new System.Windows.Forms.ToolStripSeparator();
             this.contextZipToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.contextExtractHereToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -610,6 +611,7 @@ namespace FileExplorer
             // 
             this.contextMenuStripFiles.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.contextOpenToolStripMenuItem,
+            this.contextRunWithArgumentsToolStripMenuItem,
             this.contextCopyToolStripMenuItem,
             this.contextCutToolStripMenuItem,
             this.contextPasteToolStripMenuItem,
@@ -636,6 +638,13 @@ namespace FileExplorer
             this.contextOpenToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.contextOpenToolStripMenuItem.Text = "&Open";
             this.contextOpenToolStripMenuItem.Click += new System.EventHandler(this.ContextOpenToolStripMenuItem_Click);
+            // 
+            // contextRunWithArgumentsToolStripMenuItem
+            // 
+            this.contextRunWithArgumentsToolStripMenuItem.Name = "contextRunWithArgumentsToolStripMenuItem";
+            this.contextRunWithArgumentsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.contextRunWithArgumentsToolStripMenuItem.Text = "Run with &arguments...";
+            this.contextRunWithArgumentsToolStripMenuItem.Click += new System.EventHandler(this.ContextRunWithArgumentsToolStripMenuItem_Click);
             // 
             // contextCopyToolStripMenuItem
             // 
@@ -924,6 +933,7 @@ namespace FileExplorer
         private FileExplorer.Controls.PreviewPanel previewPanel1;
         private System.Windows.Forms.ContextMenuStrip contextMenuStripFiles;
         private System.Windows.Forms.ToolStripMenuItem contextOpenToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem contextRunWithArgumentsToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator8;
         private System.Windows.Forms.ToolStripMenuItem contextZipToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem contextExtractHereToolStripMenuItem;
